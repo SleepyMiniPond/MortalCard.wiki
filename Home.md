@@ -2,11 +2,15 @@
 
 MortalCard 是使用 Unity 開發的回合制卡牌遊戲。戰鬥規則由 GameModel 管理，GameplayPresenter 協調玩家操作與戰鬥事件，GameView 負責畫面呈現與互動。
 
-## 戰鬥流程
+## 系統與開發
 
-玩家操作由 GameView 回傳給 Presenter。Presenter 補足選取資訊並轉成 GameAction，再交給 GameModel 執行。效果佇列更新戰鬥實體並產生事件，Presenter 將事件交給 View 更新畫面。
+- [文件索引](https://github.com/SleepyMiniPond/MortalCard/wiki/AI_Notes_Index)
+- [系統架構與程式入口](https://github.com/SleepyMiniPond/MortalCard/wiki/SystemArchitecture)
+- [戰鬥資料流](https://github.com/SleepyMiniPond/MortalCard/wiki/戰鬥資料流)
+- [開發規範](https://github.com/SleepyMiniPond/MortalCard/wiki/Coding_Standards)
 
-## 專案入口
+## 工作進度
 
-- [系統架構與程式入口](https://github.com/SleepyMiniPond/MortalCard/blob/main/Document/SystemArchitecture.md)
-- [工作追蹤](https://github.com/SleepyMiniPond/MortalCard/issues)
+- [開放的 Issue](https://github.com/SleepyMiniPond/MortalCard/issues?q=is%3Aissue+is%3Aopen)
+- [歷史已完成任務彙整](https://github.com/SleepyMiniPond/MortalCard/issues/9)
+- [未來設計方向](https://github.com/SleepyMiniPond/MortalCard/wiki/未來設計方向)
