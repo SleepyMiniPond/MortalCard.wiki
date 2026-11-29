@@ -69,7 +69,7 @@ GameplayManager 以 Option<CardPlayChain> 表達是否處於執行鏈內。主�
 
 每個 Queue item、出牌嘗試（包含失效請求）及 Repeat 輪次均計入預算，避免零效果牌或極大 Repeat 繞過上限。Budget 超限會中止整條鏈，不繼續派送尚未發生的成功事件；中止前已完成項目的事件會保留。PlayingCard 與 Selected 作用域必定釋放，異常離場另提供真實牌區同步；例外／取消／勝負結束後清除請求，下一根批次使用新預算。
 
-抽牌與效果棄牌的逐卡觸發沿用其原 Runner；回合清手的同一玩家 Preserved／Discarded 共用一個 Runner。FormChanged 的 Self 變形／Override 解除走專用 CardData 路徑；Override 套用及 CardBuff 派送尚未接線，詳見 [CardTransformation](https://github.com/SleepyMiniPond/MortalCard/wiki/CardTransformation)。
+抽牌與效果棄牌的逐卡觸發沿用其原 Runner；回合清手的同一玩家 Preserved／Discarded 共用一個 Runner。所有 FormChanged 入口共用 CardData／有效 CardBuff 快照派送，立即衍生效果及連鎖變形沿用目前 Runner、選取作用域及預算，詳見 [CardTransformation](https://github.com/SleepyMiniPond/MortalCard/wiki/CardTransformation#事件與生命週期)。
 
 ## 上下文與失效
 

@@ -6,7 +6,7 @@ CardBuff 作用於單張卡牌，PlayerBuff 作用於玩家，CharacterBuff 作�
 
 ## 反應與壽命
 
-[CardBuffData](https://github.com/SleepyMiniPond/MortalCard/blob/main/Assets/Scripts/GameData/CardBuff/CardBuffData.cs) 分開保存卡片生命週期 Effects 與一般 GameTiming 的 BuffEffects。一般反應由 Timing Planner 排程；Initialize、抽牌、主動／間接出牌、清手及效果棄牌已共用派送。EffectPlayed 已由 PlayCardEffect 的正式間接出牌流程接入；FormChanged 尚未接入 CardBuff。完整接線狀態集中於 [Card](https://github.com/SleepyMiniPond/MortalCard/wiki/Card#卡片生命週期)。
+[CardBuffData](https://github.com/SleepyMiniPond/MortalCard/blob/main/Assets/Scripts/GameData/CardBuff/CardBuffData.cs) 分開保存卡片生命週期 Effects 與一般 GameTiming 的 BuffEffects。一般反應由 Timing Planner 排程；Initialize、抽牌、主動／間接出牌、清手、效果棄牌及 FormChanged 共用效果快照。EffectPlayed 由 PlayCardEffect 的正式間接出牌流程接入；FormChanged 只使用形態切換後的有效 Layer，詳細規則見 [形態生命週期](https://github.com/SleepyMiniPond/MortalCard/wiki/CardTransformation#事件與生命週期)。完整接線狀態集中於 [Card](https://github.com/SleepyMiniPond/MortalCard/wiki/Card#卡片生命週期)。
 
 Always 壽命不自動過期；Turn 壽命於 AfterTurnEnd 扣減；HandCard 壽命追蹤卡片是否仍在手牌。層數為 0 不等於移除，更新時由壽命決定是否過期。實作入口：[CardBuffEntity](https://github.com/SleepyMiniPond/MortalCard/blob/main/Assets/Scripts/GameModel/Entity/CardBuff/CardBuffEntity.cs)、[CardBuffLifeTimeEntity](https://github.com/SleepyMiniPond/MortalCard/blob/main/Assets/Scripts/GameModel/Entity/CardBuff/CardBuffLifeTimeEntity.cs)。
 

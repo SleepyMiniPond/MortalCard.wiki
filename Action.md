@@ -50,6 +50,6 @@ CardLookIntentAction 明確接收施放者 Option，沒有預設值。選取流�
 
 主動與間接出牌通過合法性檢查後，統一呼叫 `IPlayerEntity.TryBeginCardPlay`。底層 `IPlayerCardManager.TryPlayCard` 成功回傳含原手牌位置、張數及離場作用域的 `CardPlayScope`，失敗回傳 None；PlayerEntity 直接轉交此結果，EnemyEntity 在成功後同步移除預選，不依出牌原因分支。敵方 `TryGetNextUseCardAction` 只查詢下一個指令，執行階段另以已嘗試 Identity 集合避免失敗牌被重複嘗試；失敗預選留到階段結束時統一取消。
 
-CardTriggeredTimingAction 表達某張卡的生命週期，其 GameTiming 維持 None，兩套時機不混用。共用派送已接入的時機見 [Card](https://github.com/SleepyMiniPond/MortalCard/wiki/Card)。FormChanged 仍使用 CardFormChangedAction 的 CardData 專用路徑。間接牌建立自己的 CardPlayIntent 根來源，其 Result 不併入發起效果的結果集合。
+CardTriggeredTimingAction 表達某張卡的一般生命週期，其 GameTiming 維持 None，兩套時機不混用。共用派送已接入的時機見 [Card](https://github.com/SleepyMiniPond/MortalCard/wiki/Card)。FormChanged 共用 CardData／CardBuff 的效果快照，但保留 CardFormChangedAction 的前後形態、Key、Cause 與 ReactionOrigin；詳見 [形態生命週期](https://github.com/SleepyMiniPond/MortalCard/wiki/CardTransformation#事件與生命週期)。間接牌建立自己的 CardPlayIntent 根來源，其 Result 不併入發起效果的結果集合。
 
 目標及值的查詢契約見 [Target](https://github.com/SleepyMiniPond/MortalCard/wiki/Target)、[Value](https://github.com/SleepyMiniPond/MortalCard/wiki/Value)、[Condition](https://github.com/SleepyMiniPond/MortalCard/wiki/Condition)，排程與副作用見 [Effect](https://github.com/SleepyMiniPond/MortalCard/wiki/Effect)。

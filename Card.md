@@ -46,7 +46,7 @@ InitialPriority 在雙方初始 Initialize 全部完成後、AfterGameStart 前�
 | Played | 玩家及敵人主動出牌，執行時仍在 PlayingCard |
 | Preserved／Discarded | 回合清手後，先全部保留卡，再全部棄牌卡 |
 | EffectDiscarded | DiscardCardEffect 成功移牌後；明確 Consume／Dispose 不派送 |
-| FormChanged | Self 變形／Override 解除有 CardData 入口；Override 套用及 CardBuff 尚未接線，見 [形態文件](https://github.com/SleepyMiniPond/MortalCard/wiki/CardTransformation) |
+| FormChanged | Self Apply／Revert、Override 套用／取代及解除成功改變有效資料 ID 後，派送新有效 CardData 與 CardBuff；詳細順序及 Context 見 [形態文件](https://github.com/SleepyMiniPond/MortalCard/wiki/CardTransformation#事件與生命週期) |
 | EffectPlayed | `PlayCardEffect` 間接出牌；普通 Effects 後、離場前派送，不與 Played 同時派送 |
 
 共用 [CardTriggeredEffectDispatch](https://github.com/SleepyMiniPond/MortalCard/blob/main/Assets/Scripts/GameModel/Effect/CardTriggeredEffectDispatch.cs) 先快照符合條件的 CardData 效果，再快照當下有效 CardBuff 效果，固定依此順序排程。後續形態或 Buff 變動不回頭修改已建名單。
