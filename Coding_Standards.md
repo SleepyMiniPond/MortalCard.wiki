@@ -54,4 +54,4 @@ Buff Level 不低於 0，存在 MaxLevel 時亦不超過上限；0 層 Buff 仍�
 
 ## 變更驗證
 
-修改 Assets/Scripts 下的 C# 後，依專案指令透過 Unity 工具刷新（新檔時）、重新編譯並修正至 0 error；warning 應回報。測試依行為風險選擇，避免只重述實作。不要主動 stage 或 commit。
+修改 Assets/Scripts 下的 C# 後，依專案指令透過 Unity 工具刷新（新檔時）、重新編譯並修正至 0 error；warning 應回報。測試依行為風險選擇，避免只重述實作。Issue 工作的提交時機與範圍依 [Issue 分支、驗收與 PR](https://github.com/SleepyMiniPond/MortalCard/wiki/AI_WorkOutline#issue-分支驗收與-pr) 辦理。
