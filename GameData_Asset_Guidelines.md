@@ -1,6 +1,6 @@
 # GameData 資料資產製作規範
 
-> 最後更新：2026-11-29 | v1.6
+> 最後更新：2026-11-30 | v1.7
 
 ## 文件目的
 
@@ -12,11 +12,26 @@
 
 - 遊戲資料資產原則上放在 `Assets/ScriptableObjects/` 對應分類目錄下。
 - 卡牌、CardBuff、PlayerBuff、CharacterBuff 資產由 `GameContentCatalog` 統一收錄；新增、刪除或移動這些資產後，先執行 `MortalGame/遊戲內容/重新產生內容目錄`。
-- `AllPlayerScriptable` 只負責 Ally／Enemy 配置，`ExcelDatas` 只負責外部表格資料，不要把它們當成 Card／Buff Catalog 使用。
+- `AllPlayerScriptable` 負責 Ally／Enemy 配置，`LocalizationData` 負責語系文字，`DispositionSettings` 負責好感度規則；Card／Buff 集合仍以 GameContentCatalog 為準。
 - 資料 ID 必須保持唯一且不可為空；修改既有 ID 前，必須確認所有引用端都已同步更新。
 - 新增 Effect 或 Command 型別時，必須確認對應 Resolver 或 Handler 已完成註冊。
 - 新增 ScriptableObject 類型、ID 引用欄位、巢狀資料結構，或變更資產存放位置時，必須確認 `GameDataValidator` 的搜尋範圍與驗證規則仍然完整。
 - 不確定欄位是否允許為空時，先查閱對應系統文件或實際建立流程，不自行假設預設行為。
+
+## 本地化與好感度編輯
+
+> 本節對應已驗收、待合併的 [T-032／#11](https://github.com/SleepyMiniPond/MortalCard/issues/11) 版本。
+
+1. 由 `MortalGame → 本地化 → 文字編輯器` 開啟正式文字資產。選擇分類後搜尋 ID、標題或說明，直接在 ID／Title／Info 欄位編輯。UI 分類只有 ID／Info。
+2. 新文字填寫「新增 ID」後建立缺漏項目，再補完整標題與說明；CardData／CardBuff／PlayerBuff 資產 Inspector 的「編輯／建立對應本地化文字」可直接定位 ID。不要只改文字 ID 而漏改其內容引用。
+3. 變更支援 Undo，完成後按「儲存文字資產」，再執行 `MortalGame → 驗證遊戲資料`。標題與必要說明、缺字、重複 ID、描述參數錯誤應在進入戰鬥前修正。
+4. 目前場景建構時載入文字快照；重新進入戰鬥後檢查顯示。需要新文字資產時使用 `Assets → Create → MortalGame → 本地化文字`，並在需要的載入配置中指定引用；編輯視窗選到哪個資產，不會自動改變場景的讀取來源。
+
+正式資料為 `Assets/ScriptableObjects/LocalizationData.asset`。每語系一份資產，LocaleCode 目前為 zh-TW；翻譯保留分類、ID 與參數名稱。新語系選擇與缺譯回退尚未實作，詳見 [來源與多語系格式](https://github.com/SleepyMiniPond/MortalCard/wiki/GameData#本地化來源與好感度設定)。不要為每種語言新增一組欄位或複製遊戲規則。
+
+好感度數值由獨立 `Assets/ScriptableObjects/DispositionSettings.asset` 管理，使用 `MortalGame → 遊戲設定 → 好感度設定` 在 Inspector 編輯。依清單順序累加區間長度，可拖曳項目調整順序；Range 必須大於 0，恢復氣力與抽牌數不可小於 0。名稱與說明在本地化關鍵字分類以相同 Id 編輯，新增好感度區間時須補上對應文字。修改後同樣執行資料驗證並重新進入戰鬥確認。
+
+舊 Excel、生成資產、遷移選單與匯入套件已刪除；日常維護直接儲存 Unity 正式資產，不再以 Excel 覆寫。
 
 ## 多步驟選取製作
 
