@@ -20,8 +20,6 @@
 
 ## 本地化與好感度編輯
 
-> 本節對應已驗收、待合併的 [T-032／#11](https://github.com/SleepyMiniPond/MortalCard/issues/11) 版本。
-
 1. 由 `MortalGame → 本地化 → 文字編輯器` 開啟正式文字資產。選擇分類後搜尋 ID、標題或說明，直接在 ID／Title／Info 欄位編輯。UI 分類只有 ID／Info。
 2. 新文字填寫「新增 ID」後建立缺漏項目，再補完整標題與說明；CardData／CardBuff／PlayerBuff 資產 Inspector 的「編輯／建立對應本地化文字」可直接定位 ID。不要只改文字 ID 而漏改其內容引用。
 3. 變更支援 Undo，完成後按「儲存文字資產」，再執行 `MortalGame → 驗證遊戲資料`。標題與必要說明、缺字、重複 ID、描述參數錯誤應在進入戰鬥前修正。

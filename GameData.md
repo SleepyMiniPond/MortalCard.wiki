@@ -21,8 +21,6 @@ GameData 定義卡牌、Buff、玩家與反應規則的配置。ScriptableObject
 
 ## 本地化來源與好感度設定
 
-> T-032（[#11](https://github.com/SleepyMiniPond/MortalCard/issues/11)）已通過使用者本機驗收，程式尚待 PR 合併；本節描述待合併版本。
-
 文字的唯一編輯來源是 `Assets/ScriptableObjects/LocalizationData.asset`，內含卡牌、CardBuff、PlayerBuff、玩家、關鍵字、UI 六類表。前五類使用 `LocalizationTitleEntry`（Id／Title／Info），UI 使用 `LocalizationInfoEntry`（Id／Info）。Id 在同一分類內保持唯一且不可隨翻譯改名；不同分類可以使用相同 Id。
 
 `ScriptableDataLoader` 由 Main 場景的序列化引用讀取文字資產，將清單轉成既有唯讀字典契約；Context 固定本次建構的設定，BattleBuilder 建立 LocalizeLibrary，View 仍以 `Get(分類, ID)`／`TryGet` 查詢。因此目前修改文字後須重新進入戰鬥，修改 LocaleCode 也不會直接切換正在顯示的語言。
