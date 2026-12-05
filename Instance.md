@@ -1,6 +1,8 @@
 # Instance 跨戰鬥狀態
 
-> 核對日期：2026-11-28
+> 核對日期：2026-12-05
+
+> 戰後生命上限收斂對應 [PR #15](https://github.com/SleepyMiniPond/MortalCard/pull/15)；合併前以該 PR 分支為準。
 
 Instance 是 Level／Run 期間可延續的 Domain 狀態，介於設計 Data 與戰鬥 Entity 之間。目前只有 Card 與 Ally 有此層；Enemy 與 Buff 直接由配置建立 Runtime 實體。
 
@@ -27,7 +29,7 @@ Presenter 等待勝利面板的繼續操作正常完成，才將快照隨場景�
 
 ## 戰後套用與提交入口
 
-AllyInstance.ApplyBattleCompletion 依來源玩家身份及完整原牌組身份集合核對快照，拒絕重複、未知或遺漏的卡片變更，再建立新的 AllyInstance。牌組依原順序保留成員、InstanceGuid、原 CardData ID 與附加屬性，只更新持久形態；血量與好感度採用快照，能量設為原 MaxEnergy，其餘配置沿用。
+AllyInstance.ApplyBattleCompletion 依來源玩家身份及完整原牌組身份集合核對快照，拒絕重複、未知或遺漏的卡片變更，再建立新的 AllyInstance。牌組依原順序保留成員、InstanceGuid、原 CardData ID 與附加屬性，只更新持久形態；血量取快照後限制於 0 至原本的永久 MaxHealth，好感度採用快照，能量設為原 MaxEnergy，其餘配置沿用。戰鬥 Buff 提供的臨時上限不寫回 Instance，超出永久生命上限的戰後 HP 會截斷。
 
 [Context](https://github.com/SleepyMiniPond/MortalCard/blob/main/Assets/Scripts/Presenter/Gameplay/Context.cs).CommitBattleCompletion 只在完整套用成功後替換 Ally 參考。套用過程不修改原實例與原牌組，資料錯誤不會造成部分提交；ResetRun 後的身份亦會拒絕上一輪快照。此入口不決定勝負、取消或場景去向，也不提供舊結果重播偵測。
 

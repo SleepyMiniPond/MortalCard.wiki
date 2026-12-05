@@ -1,6 +1,8 @@
 # GameModel 核心遊戲邏輯
 
-> 核對日期：2026-10-15
+> 核對日期：2026-12-05
+
+> Buff 資源上限接線對應 [PR #15](https://github.com/SleepyMiniPond/MortalCard/pull/15)；合併前以該 PR 分支為準。
 
 GameModel 管理戰鬥規則與可變實體，不依賴 View。Model 聚合事件，由 Presenter 取出並交給畫面；目前不是可用事件還原整場戰鬥的事件溯源系統。
 
@@ -28,7 +30,7 @@ Executor 將事件記入傳入的 CardPlayChain，效果及時機沿用 Model �
 
 - [GameContextManager](https://github.com/SleepyMiniPond/MortalCard/blob/main/Assets/Scripts/GameModel/GameContextManager.cs) 管理 Library、Factory、戰鬥亂數與堆疊式選取作用域。反應來源不覆寫玩家 Selected 目標。
 - [GameStatus](https://github.com/SleepyMiniPond/MortalCard/blob/main/Assets/Scripts/GameModel/GameStatus.cs) 持有目前玩家與可變 Entity 引用，不是深度不可變快照。
-- [GameFormula](https://github.com/SleepyMiniPond/MortalCard/blob/main/Assets/Scripts/GameModel/GameFormula.cs) 組合傷害、治療與卡牌修正；通用整數運算與狀態範圍分別由 Value、Entity／Manager 負責。
+- [GameFormula](https://github.com/SleepyMiniPond/MortalCard/blob/main/Assets/Scripts/GameModel/GameFormula.cs) 組合傷害、治療、卡牌修正與 Buff 資源上限；通用整數運算與狀態範圍分別由 Value、Entity／Manager 負責。上限更新與快照契約見 [Buff 資源上限](https://github.com/SleepyMiniPond/MortalCard/wiki/Character#buff-資源上限)。
 - [GameEvent](https://github.com/SleepyMiniPond/MortalCard/blob/main/Assets/Scripts/GameModel/GameEvent.cs) 描述結果與畫面更新；[GameHistory](https://github.com/SleepyMiniPond/MortalCard/blob/main/Assets/Scripts/GameModel/GameHistory.cs) 仍是預留結構。
 
 ## AI 與亂數

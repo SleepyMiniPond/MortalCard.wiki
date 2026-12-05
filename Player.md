@@ -1,6 +1,8 @@
 # Player 玩家系統
 
-> 核對日期：2026-09-19
+> 核對日期：2026-12-05
+
+> 資源上限相關規則對應 [PR #15](https://github.com/SleepyMiniPond/MortalCard/pull/15)；合併前以該 PR 分支為準。
 
 [PlayerEntity](https://github.com/SleepyMiniPond/MortalCard/blob/main/Assets/Scripts/GameModel/Entity/Player/PlayerEntity.cs) 是戰鬥控制單位，組合角色、卡牌、能量與 PlayerBuff。MainCharacter 死亡即視為玩家死亡。Ally 另有好感度與來源 Instance，Enemy 另有 AI 選牌及回合資源配置。
 
@@ -11,6 +13,8 @@
 [DispositionManager](https://github.com/SleepyMiniPond/MortalCard/blob/main/Assets/Scripts/GameModel/Entity/Player/DispositionManager.cs) 管理友軍好感度；[DispositionLibrary](https://github.com/SleepyMiniPond/MortalCard/blob/main/Assets/Scripts/GameData/DispositionLibrary.cs) 將目前數值對應至回合能量恢復與抽牌數。
 
 PlayerBuff 可藉 GameTiming 執行共用效果，也可提供公式查詢的屬性修正。可建立的屬性以 [PlayerBuffLifePropertyData](https://github.com/SleepyMiniPond/MortalCard/blob/main/Assets/Scripts/GameData/PlayerBuff/PlayerBuffLifePropertyData.cs) 為準；列舉成員不保證有資料實作或完整消費端。壽命與記憶見 [Session](https://github.com/SleepyMiniPond/MortalCard/wiki/Session)，效果來源規則見 [Effect](https://github.com/SleepyMiniPond/MortalCard/wiki/Effect)。
+
+PlayerBuff.MaxEnergy 影響持有方的共享能量上限，MaxHealth 影響持有方全部角色的生命上限。PlayerEntity 的 Action 更新負責重新計算與套用，Manager 維護目前值邊界；增加上限不補目前值，降低時截斷超出部分。求值時序、缺值、過期與事件契約集中於 [Buff 資源上限](https://github.com/SleepyMiniPond/MortalCard/wiki/Character#buff-資源上限)。
 
 ## 卡片管理
 
