@@ -36,8 +36,6 @@ Override 有自己的 Session 與解除規則。觀察 Action 只更新 Session�
 
 ## 事件與生命週期
 
-> 以下為 T-025 已通過驗收的派送契約；主程式變更目前於 [PR #12](https://github.com/SleepyMiniPond/MortalCard/pull/12) 待審查／合併。
-
 Self Apply、Self Revert、Override 套用／取代及解除，在操作成功且有效 CardData ID 改變時，各產生一次 CardFormChangedEvent 並派送一次 FormChanged。No-op、Rejected、已失效的解除請求及只變更狀態而未改變資料 ID 的操作不派送。不同 Key 的同 ID Override 替換仍會重建狀態與 Layer，但不觸發形態生命週期。
 
 狀態切換完成後，先固定提供畫面使用的 CardInfo，再依共用 [CardTriggeredEffectDispatch](https://github.com/SleepyMiniPond/MortalCard/blob/main/Assets/Scripts/GameModel/Effect/CardTriggeredEffectDispatch.cs) 固定符合條件的新有效 CardData 效果與有效 CardBuff 效果，依此順序立即加入目前 Runner。形態事件先交付，再執行生命週期及其衍生事件，最後繼續原本的後續工作；每張卡在目前形態改變完成後才建立本次快照。
