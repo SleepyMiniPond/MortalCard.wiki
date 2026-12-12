@@ -2,8 +2,6 @@
 
 > 核對日期：2026-12-05
 
-> 戰後生命上限收斂對應 [PR #15](https://github.com/SleepyMiniPond/MortalCard/pull/15)；合併前以該 PR 分支為準。
-
 Instance 是 Level／Run 期間可延續的 Domain 狀態，介於設計 Data 與戰鬥 Entity 之間。目前只有 Card 與 Ally 有此層；Enemy 與 Buff 直接由配置建立 Runtime 實體。
 
 Record 提供值式更新語法，但不保證內含集合深度不可變，例如 AllyInstance.Deck 仍是 List。Instance 也不是已完成的磁碟存檔格式。

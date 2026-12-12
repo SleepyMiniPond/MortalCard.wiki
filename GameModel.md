@@ -2,8 +2,6 @@
 
 > 核對日期：2026-12-05
 
-> Buff 資源上限接線對應 [PR #15](https://github.com/SleepyMiniPond/MortalCard/pull/15)；合併前以該 PR 分支為準。
-
 GameModel 管理戰鬥規則與可變實體，不依賴 View。Model 聚合事件，由 Presenter 取出並交給畫面；目前不是可用事件還原整場戰鬥的事件溯源系統。
 
 ## 回合流程

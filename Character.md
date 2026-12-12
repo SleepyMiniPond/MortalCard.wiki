@@ -2,8 +2,6 @@
 
 > 核對日期：2026-12-12
 
-> 資源上限相關規則對應 [PR #15](https://github.com/SleepyMiniPond/MortalCard/pull/15)；合併前以該 PR 分支為準。
-
 角色承載生命、護盾與 CharacterBuff。玩家可持有多個角色，但目前玩家死亡只由主角色決定；助戰角色死亡不單獨造成敗北。判定入口見 [PlayerEntity](https://github.com/SleepyMiniPond/MortalCard/blob/main/Assets/Scripts/GameModel/Entity/Player/PlayerEntity.cs) 與 [GameplayManager](https://github.com/SleepyMiniPond/MortalCard/blob/main/Assets/Scripts/GameModel/GameplayManager.cs)。
 
 ## 生命與護盾

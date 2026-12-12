@@ -2,8 +2,6 @@
 
 > 核對日期：2026-12-05
 
-> 資源上限相關規則對應 [PR #15](https://github.com/SleepyMiniPond/MortalCard/pull/15)；合併前以該 PR 分支為準。
-
 [PlayerEntity](https://github.com/SleepyMiniPond/MortalCard/blob/main/Assets/Scripts/GameModel/Entity/Player/PlayerEntity.cs) 是戰鬥控制單位，組合角色、卡牌、能量與 PlayerBuff。MainCharacter 死亡即視為玩家死亡。Ally 另有好感度與來源 Instance，Enemy 另有 AI 選牌及回合資源配置。
 
 ## 資源與 Buff
