@@ -1,6 +1,6 @@
 # Character 角色系統
 
-> 核對日期：2026-12-05
+> 核對日期：2026-12-12
 
 > 資源上限相關規則對應 [PR #15](https://github.com/SleepyMiniPond/MortalCard/pull/15)；合併前以該 PR 分支為準。
 
@@ -23,7 +23,7 @@
 
 角色 Buff 具有層數、壽命、Session 與一般 GameTiming 反應，核心效果共用 [Effect 管線](https://github.com/SleepyMiniPond/MortalCard/wiki/Effect)。資料與狀態管理見 [CharacterBuffData](https://github.com/SleepyMiniPond/MortalCard/blob/main/Assets/Scripts/GameData/CharacterBuff/CharacterBuffData.cs) 與 [CharacterBuffManager](https://github.com/SleepyMiniPond/MortalCard/blob/main/Assets/Scripts/GameModel/Entity/Character/CharacterBuff/CharacterBuffManager.cs)。
 
-CharacterBuff.MaxHealth 以 IIntegerValue 配置修正，只影響附著角色。PlayerBuff.MaxHealth 則影響持有方所有角色。能量由 Player 管理；CharacterBuff.MaxEnergy 的舊資料及實體型別僅保留相容性，不影響任何資源。
+CharacterBuff.MaxHealth 以 IIntegerValue 配置修正，只影響附著角色。PlayerBuff.MaxHealth 則影響持有方所有角色。能量由 Player 管理；CharacterBuff 不提供 MaxEnergy 屬性，其無效資料、實體、Factory 註冊與列舉成員均已移除。
 
 ## Buff 資源上限
 
@@ -38,8 +38,8 @@ HealthManager 與 EnergyManager 保存建構時的基礎上限，另維護目前
 
 PlayerEntity.Update 在 Action 觀察更新時，先完成本方 Buff 的 Session 與壽命更新，再求出本方所有資源上限，求值完成後才套用至 Manager，最後更新卡牌顯示資料。動態 Value 使用此更新點可見的狀態，各求值一次；不遞迴求固定點，也不保證雙方共同的原子快照。若整項公式為 None，保留該資源前次有效上限，其他可求值的資源仍正常更新。
 
-上限改變時，GeneralUpdateEvent 附帶 PlayerResourceInfo 與 CharacterHealthInfo 數值快照，讓畫面依事件順序更新；上限未變不附此快照。截斷不是傷害、治療或能量得失，不建立那些效果的 Result、Action 或數字動畫；生命與能量條支援上限 0。直接呼叫 BuffManager 後仍須經 Model 的 Action 更新點才會同步上限。
+GeneralUpdateEvent 的所有建構子都必須明確傳入 Option<PlayerResourceInfo>，沒有預設參數。上限改變時傳入 Some 快照，包含 PlayerResourceInfo 與 CharacterHealthInfo，讓畫面依事件順序更新；沒有資源更新時，呼叫端明確傳入 Option.None<PlayerResourceInfo>()。截斷不是傷害、治療或能量得失，不建立那些效果的 Result、Action 或數字動畫；生命與能量條支援上限 0。直接呼叫 BuffManager 後仍須經 Model 的 Action 更新點才會同步上限。
 
-過期 Buff 不再貢獻上限，但此規則不等於已自動移除 Buff、清除圖示或停止其他反應；既有 PlayerBuff／CharacterBuff 的完整到期清理仍是另一個生命週期邊界。戰後永久數值見 [Instance](https://github.com/SleepyMiniPond/MortalCard/wiki/Instance#戰後套用與提交入口)。
+PlayerBuff／CharacterBuff 的壽命會在 AfterTurnEnd 減少，但其 Manager 目前沒有在到期後從集合移除；因此仍可能保留圖示，並在後續時機再次成為反應候選。GameFormula 的 IsExpired 檢查僅阻止過期 Buff 貢獻資源上限，不能代表完整清理。此缺口由 [T034：到期清理與移除同步](https://github.com/SleepyMiniPond/MortalCard/issues/16) 獨立追蹤，包含更新結果、移除事件，以及先固定 Timing 候選快照再更新壽命時的最後一次反應規則。完成 Manager 的清理不變量後，才能移除公式中的局部檢查。戰後永久數值見 [Instance](https://github.com/SleepyMiniPond/MortalCard/wiki/Instance#戰後套用與提交入口)。
 
 角色畫面見 [CharacterView](https://github.com/SleepyMiniPond/MortalCard/wiki/CharacterView)；動態增減角色仍屬 T-013。
